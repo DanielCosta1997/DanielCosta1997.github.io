@@ -268,13 +268,32 @@ function xpForLevel(level) {
 }
 
 /* ==========================================================
+   Ícones de conquista — SVG de linha fina (mesmo estilo dos
+   stat-cards), nunca emoji/glifo decorativo.
+   ========================================================== */
+const ACHV_ICONS = {
+  polyglot: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18"/></svg>',
+  veteran: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2 3 6v6c0 5 3.8 8.5 9 10 5.2-1.5 9-5 9-10V6l-9-4Z"/><path d="m9 12 2 2 4-4"/></svg>',
+  collaborator: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2 15 9l7 1-5 5 1.5 7-6.5-3.5L5 22l1.5-7-5-5 7-1Z"/></svg>',
+  builder: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>',
+  prolific: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 20 9 8l4 6 3-4 5 10"/></svg>',
+  network: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="6" cy="6" r="2.4"/><circle cx="18" cy="6" r="2.4"/><circle cx="12" cy="18" r="2.4"/><path d="M8 7.2 10.5 16M16 7.2 13.5 16M8.4 6h7.2"/></svg>',
+  forked: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="6" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="18" cy="9" r="2.2"/><path d="M6 7.2V16.8M6 12a6 6 0 0 0 6 0M18 11.2V16.8a3 3 0 0 1-3 3H6"/></svg>',
+  documented: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2h9l5 5v15H6Z"/><path d="M15 2v5h5M9 12h6M9 16h6M9 8h2"/></svg>',
+  active: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>',
+  identity: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8.5" r="3.5"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg>',
+  level10: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2 4 7v10l8 5 8-5V7Z"/></svg>',
+  level20: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2 4 7v10l8 5 8-5V7Z"/><path d="M12 2v20"/></svg>',
+};
+const ACHV_LOCK_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></svg>';
+
+/* ==========================================================
    Conquistas — condições calculadas a partir de dados reais
    ========================================================== */
 function buildAchievements(m) {
   return [
     {
       id: 'polyglot',
-      icon: '◈',
       name: 'Poliglota',
       desc: 'Usa 5 ou mais linguagens de programação distintas em repositórios públicos.',
       req: `Linguagens distintas ≥ 5 (atual: ${m.languageCount})`,
@@ -282,7 +301,6 @@ function buildAchievements(m) {
     },
     {
       id: 'veteran',
-      icon: '⏣',
       name: 'Veterano',
       desc: 'Mantém conta ativa no GitHub há 3 anos ou mais.',
       req: `Idade da conta ≥ 3 anos (atual: ${m.ageYears})`,
@@ -290,7 +308,6 @@ function buildAchievements(m) {
     },
     {
       id: 'collaborator',
-      icon: '★',
       name: 'Colaborador',
       desc: 'Tem pelo menos um repositório que recebeu estrelas de outras pessoas.',
       req: `Estrelas recebidas ≥ 1 (atual: ${m.totalStars})`,
@@ -298,7 +315,6 @@ function buildAchievements(m) {
     },
     {
       id: 'builder',
-      icon: '▣',
       name: 'Construtor',
       desc: 'Publicou 10 ou mais repositórios próprios (sem contar forks).',
       req: `Repositórios próprios ≥ 10 (atual: ${m.ownReposCount})`,
@@ -306,7 +322,6 @@ function buildAchievements(m) {
     },
     {
       id: 'prolific',
-      icon: '▲',
       name: 'Produtivo',
       desc: 'Publicou 20 ou mais repositórios próprios.',
       req: `Repositórios próprios ≥ 20 (atual: ${m.ownReposCount})`,
@@ -314,7 +329,6 @@ function buildAchievements(m) {
     },
     {
       id: 'network',
-      icon: '◎',
       name: 'Rede em construção',
       desc: 'Já conquistou seguidores reais na plataforma.',
       req: `Seguidores ≥ 5 (atual: ${m.followers})`,
@@ -322,7 +336,6 @@ function buildAchievements(m) {
     },
     {
       id: 'forked',
-      icon: '⑂',
       name: 'Referência',
       desc: 'Algum repositório próprio já foi bifurcado (fork) por outra pessoa.',
       req: `Forks recebidos ≥ 1 (atual: ${m.totalForks})`,
@@ -330,7 +343,6 @@ function buildAchievements(m) {
     },
     {
       id: 'documented',
-      icon: '▤',
       name: 'Bem documentado',
       desc: 'A maioria dos repositórios públicos tem descrição preenchida.',
       req: `Repositórios com descrição ≥ 60% (atual: ${m.ownReposCount ? Math.round((m.reposWithDescription / m.ownReposCount) * 100) : 0}%)`,
@@ -338,7 +350,6 @@ function buildAchievements(m) {
     },
     {
       id: 'active',
-      icon: '⚡',
       name: 'Ativo recentemente',
       desc: 'Teve atividade pública no GitHub nos últimos 30 dias.',
       req: m.recentEventDays === null ? 'Sem eventos públicos recentes' : `Último evento há ≤ 30 dias (atual: ${m.recentEventDays})`,
@@ -346,7 +357,6 @@ function buildAchievements(m) {
     },
     {
       id: 'identity',
-      icon: '❖',
       name: 'Perfil completo',
       desc: 'Preencheu bio, empresa e site pessoal no perfil do GitHub.',
       req: 'Bio + empresa + site preenchidos',
@@ -354,7 +364,6 @@ function buildAchievements(m) {
     },
     {
       id: 'level10',
-      icon: '⬢',
       name: 'Nível 10',
       desc: 'Alcançou o nível 10 no sistema de progressão deste perfil.',
       req: 'Nível ≥ 10',
@@ -362,7 +371,6 @@ function buildAchievements(m) {
     },
     {
       id: 'level20',
-      icon: '⬡',
       name: 'Nível 20',
       desc: 'Alcançou o nível 20 no sistema de progressão deste perfil.',
       req: 'Nível ≥ 20',
@@ -437,7 +445,7 @@ function renderAchievements(achievements) {
     card.className = `achv-card ${a.unlocked ? 'unlocked' : 'locked'}`;
     card.innerHTML = `
       <div class="achv-top">
-        <div class="achv-icon">${a.unlocked ? a.icon : '🔒'}</div>
+        <div class="achv-icon">${a.unlocked ? ACHV_ICONS[a.id] : ACHV_LOCK_ICON}</div>
         <span class="achv-state">${a.unlocked ? 'Desbloqueada' : 'Bloqueada'}</span>
       </div>
       <h3 class="achv-name">${a.name}</h3>
